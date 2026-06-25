@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Pavitra ❤️</title>
+<style>
+body{
+margin:0;
+font-family:Georgia,serif;
+background:linear-gradient(#0f172a,#020617);
+color:white;
+overflow:hidden;
+text-align:center;
+}
+.section{
+display:none;
+height:100vh;
+padding:40px;
+box-sizing:border-box;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+.active{display:flex;}
+button{position:relative;z-index:2;
+padding:14px 28px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+margin-top:20px;
+}
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.heart{position:absolute;top:-20px;animation:fall linear forwards;}
+@keyframes fall{to{transform:translateY(110vh);}}
+h1{font-size:3em;position:relative;z-index:2;}
+p{max-width:700px;line-height:1.9;font-size:1.2em;position:relative;z-index:2;}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="section active" id="s1">
+<h1>❤️ To The Girl I Never Wanted To Hurt ❤️</h1>
+<p>
+Pavitra... 🥺❤️<br><br>
+This website exists for only one reason... 💔<br>
+To tell you how sorry I am. 😔❤️
+</p>
+<button onclick="next(2)">Continue ➜</button>
+</div>
+
+<div class="section" id="s2">
+<h1>🥀 What I Realized</h1>
+<p>
+After everything... 😞<br><br>
+I spent a lot of time thinking. 💭<br>
+Not about who was right. 😔<br>
+Not about who was wrong. 😔<br><br>
+But about the fact that I hurt someone I cared about. 💔🥺<br>
+And that is something I genuinely regret. 😭❤️
+</p>
+<button onclick="next(3)">Continue ➜</button>
+</div>
+
+<div class="section" id="s3">
+<h1>❤️ What Never Changed</h1>
+<p>
+Even during the worst fights... 💔<br><br>
+One thing never changed. ❤️<br><br>
+My care for you. 🌹<br>
+My feelings for you. ❤️<br>
+The place you hold in my heart. 👑❤️<br><br>
+That's why this apology matters so much to me. 🥺💖
+</p>
+<button onclick="next(4)">Continue ➜</button>
+</div>
+
+<div class="section" id="s4">
+<h1>😭 My Apology</h1>
+<p>
+I know I hurt you. 💔🥺<br><br>
+I know some of my words stayed with you. 😔<br><br>
+If I could take that pain away, I would. 😭❤️<br><br>
+I cannot change the past... 💭<br>
+But I can tell you this from the deepest part of my heart... ❤️<br><br>
+I am truly, deeply sorry. 🥺💔❤️
+</p>
+<button onclick="next(5)">Continue ➜</button>
+</div>
+
+<div class="section" id="s5">
+<h1>🌹 One Last Question 🌹</h1>
+<p>
+From the deepest part of my heart... ❤️🥺<br><br>
+Can you forgive me? 💖
+</p>
+<button onclick="yesForgive()">❤️ YES ❤️</button>
+<button onclick="notYet()">🥺 NOT YET</button>
+</div>
+
+<div class="section" id="yes">
+<h1>❤️ THANK YOU ❤️</h1>
+<p>
+Thank you for forgiving me. 🥺❤️<br><br>
+You have no idea how much this means to me. 💖
+</p>
+<h1>👑❤️ I LOVE YOU SO MUCH MY HIGHNESS ❤️👑</h1>
+<p>
+More than words can explain. ❤️<br>
+More than this website can show. 💖<br>
+More than my mistakes could ever change. 🥺❤️<br><br>
+❤️ Forever grateful ❤️
+</p>
+</div>
+
+<div class="section" id="no">
+<h1>🥺 I Understand</h1>
+<p>
+That's okay. ❤️<br>
+I respect your feelings. 🌹<br><br>
+Thank you for reading till the end. ❤️<br>
+I only wanted you to know that I am truly sorry. 🥺💔❤️
+</p>
+</div>
+
+<script>
+function next(n){
+document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+document.getElementById('s'+n).classList.add('active');
+}
+function yesForgive(){
+document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+document.getElementById('yes').classList.add('active');
+}
+function notYet(){
+document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+document.getElementById('no').classList.add('active');
+}
+function heart(){
+let h=document.createElement('div');
+h.className='heart';
+
+const emojis=[
+'🥺','🥺','🥺','😔','😔','😭','😭','💔','💔','💕','💖','❤️'
+];
+
+h.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+h.style.left=Math.random()*100+'vw';
+h.style.fontSize=(22+Math.random()*18)+'px';
+h.style.opacity=(0.35+Math.random()*0.35);
+h.style.animationDuration=(10+Math.random()*8)+'s';
+
+document.getElementById('hearts').appendChild(h);
+setTimeout(()=>h.remove(),18000);
+}
+setInterval(heart,350);
+</script>
+
+</body>
+</html>
